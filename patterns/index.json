@@ -1,0 +1,33 @@
+{
+  "version": "6.2",
+  "patterns": [
+    {
+      "id": "ring_replay_buffer",
+      "module": "ring_replay_buffer.py",
+      "error_signature": "(?i)(sequence\\s*number|gap\\s*detected|resend|replay|out\\s*of\\s*order|lost\\s*packets?)",
+      "summary": "Кольцевой буфер с порядковыми номерами и повторной отправкой при обрыве транспорта.",
+      "when": "Потеря/дублирование сообщений, обрывы транспорта, нужен гарантированный replay."
+    },
+    {
+      "id": "nonblocking_drain_gate",
+      "module": "nonblocking_drain_gate.py",
+      "error_signature": "(?i)(socket\\s*(re)?bind|address\\s*already\\s*in\\s*use|drain|not\\s*ready|race\\s*on\\s*rebind)",
+      "summary": "Барьер готовности asyncio.Event и упреждающий сброс перед перепривязкой сокета.",
+      "when": "Гонки при перепривязке сокета, EADDRINUSE, чтение до готовности канала."
+    },
+    {
+      "id": "jitter_backoff_fsm",
+      "module": "jitter_backoff_fsm.py",
+      "error_signature": "(?i)(connection\\s*refused|reconnect|thundering\\s*herd|retry\\s*storm|backoff)",
+      "summary": "Конечный автомат переподключения с экспоненциальной задержкой и джиттером.",
+      "when": "Шторм переподключений, отказ сервера, нужен управляемый retry."
+    },
+    {
+      "id": "jury_rig_adapter",
+      "module": "jury_rig_adapter.py",
+      "error_signature": "(?i)(incompatible|type\\s*error|protocol\\s*mismatch|legacy|malformed\\s*frame|cannot\\s*convert)",
+      "summary": "Кварианский адаптер-переходник для стыковки несовместимых форматов потоков без переписывания legacy-кода.",
+      "when": "Несовместимые интерфейсы/форматы, legacy-код нельзя трогать, нужен переходник."
+    }
+  ]
+}

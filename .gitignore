@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+swarm_logs/
+archives/
+swarm.lock
+.forge/
+*.zip
