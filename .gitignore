@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.vc05
+*.db
+*.lock
+.forge/
+swarm_logs/
